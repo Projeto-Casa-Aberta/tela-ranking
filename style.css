@@ -1,0 +1,492 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+
+    background: url("./img/fundo.png") center / cover no-repeat fixed;
+
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.ranking-container {
+    width: 100%;
+    max-width: 1160px;
+}
+
+/* CARD PRINCIPAL */
+
+.ranking-card {
+    margin-top: 110px;
+    padding: 10px;
+
+    border: 1px solid rgba(108, 65, 255, 0.7);
+    border-radius: 18px;
+
+    background: rgba(4, 5, 30, 0.78);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45),
+        0 0 30px rgba(91, 47, 255, 0.08);
+
+    backdrop-filter: blur(6px);
+}
+
+/* CABEÇALHO DA TABELA */
+
+.ranking-header {
+    display: grid;
+    grid-template-columns: 150px 1fr 180px;
+    align-items: center;
+
+    height: 48px;
+    padding: 0 30px;
+
+    color: #7774c7;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.ranking-header span:first-child {
+    text-align: center;
+}
+
+.ranking-header span:last-child {
+    text-align: right;
+}
+
+/* LINHAS */
+
+.equipe {
+    display: grid;
+    grid-template-columns: 150px 1fr 180px;
+    align-items: center;
+
+    min-height: 92px;
+    margin-bottom: 10px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(91, 92, 160, 0.7);
+    border-radius: 14px;
+
+    background: rgba(10, 13, 45, 0.9);
+
+    transition: 0.2s ease;
+}
+
+.equipe:last-child {
+    margin-bottom: 0;
+}
+
+.equipe:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+/* POSIÇÃO */
+
+.posicao {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    background: #172052;
+
+    clip-path: polygon(
+        0 0,
+        82% 0,
+        100% 50%,
+        82% 100%,
+        0 100%
+    );
+}
+
+.posicao span {
+    font-size: 32px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+/* EQUIPE */
+
+.equipe-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-left: 10px;
+}
+
+.equipe-icone {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 2px solid #4d70ff;
+    border-radius: 50%;
+
+    background: rgba(15, 20, 60, 0.8);
+
+    box-shadow: 0 0 12px rgba(60, 80, 255, 0.25);
+}
+
+.equipe-icone::after {
+    content: "✦";
+
+    color: #4d70ff;
+    font-size: 25px;
+}
+
+.equipe-dados {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.equipe-dados strong {
+    color: #fff;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.equipe-dados small {
+    width: fit-content;
+
+    padding: 4px 9px;
+
+    border-radius: 5px;
+
+    background: rgba(65, 50, 130, 0.5);
+
+    color: #a99cff;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* TEMPO */
+
+.tempo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+
+    padding-right: 25px;
+}
+
+.tempo strong {
+    color: #fff;
+    font-size: 25px;
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+}
+
+.cronometro {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #4d70ff;
+    border-radius: 50%;
+
+    color: #4d70ff;
+    font-size: 18px;
+}
+
+/* 1º LUGAR */
+
+.equipe.primeiro {
+    border-color: #eab308;
+
+    background:
+        radial-gradient(
+            circle at 65% 50%,
+            rgba(100, 75, 0, 0.2),
+            transparent 45%
+        ),
+        rgba(25, 22, 15, 0.95);
+}
+
+.equipe.primeiro .posicao {
+    background: linear-gradient(135deg, #9a7200, #f0b900);
+}
+
+.equipe.primeiro .posicao span {
+    color: #fff;
+}
+
+.equipe.primeiro .equipe-icone {
+    border-color: #f5c400;
+    box-shadow: 0 0 18px rgba(245, 196, 0, 0.4);
+}
+
+.equipe.primeiro .equipe-icone::after {
+    content: "⚡";
+    color: #f5c400;
+}
+
+.equipe.primeiro .equipe-dados small {
+    background: rgba(120, 90, 0, 0.35);
+    color: #f5c400;
+}
+
+.equipe.primeiro .tempo strong,
+.equipe.primeiro .cronometro {
+    color: #f5c400;
+}
+
+.equipe.primeiro .cronometro {
+    border-color: #f5c400;
+}
+
+/* 2º LUGAR */
+
+.equipe.segundo {
+    border-color: #8794b5;
+
+    background:
+        radial-gradient(
+            circle at 65% 50%,
+            rgba(100, 110, 150, 0.15),
+            transparent 45%
+        ),
+        rgba(15, 19, 45, 0.95);
+}
+
+.equipe.segundo .posicao {
+    background: linear-gradient(135deg, #747f9d, #c5cede);
+}
+
+.equipe.segundo .posicao span {
+    color: #fff;
+}
+
+.equipe.segundo .equipe-icone {
+    border-color: #b8c3df;
+}
+
+.equipe.segundo .equipe-icone::after {
+    content: "★";
+    color: #b8c3df;
+}
+
+.equipe.segundo .equipe-dados small {
+    color: #b8c3df;
+}
+
+.equipe.segundo .tempo strong,
+.equipe.segundo .cronometro {
+    color: #d5dbea;
+}
+
+.equipe.segundo .cronometro {
+    border-color: #aeb9d5;
+}
+
+/* 3º LUGAR */
+
+.equipe.terceiro {
+    border-color: #c66b2d;
+
+    background:
+        radial-gradient(
+            circle at 65% 50%,
+            rgba(150, 65, 20, 0.16),
+            transparent 45%
+        ),
+        rgba(25, 18, 25, 0.95);
+}
+
+.equipe.terceiro .posicao {
+    background: linear-gradient(135deg, #9a4d20, #db813e);
+}
+
+.equipe.terceiro .posicao span {
+    color: #fff;
+}
+
+.equipe.terceiro .equipe-icone {
+    border-color: #ed8a3d;
+}
+
+.equipe.terceiro .equipe-icone::after {
+    content: "🚀";
+    font-size: 23px;
+}
+
+.equipe.terceiro .equipe-dados small {
+    color: #ed8a3d;
+}
+
+.equipe.terceiro .tempo strong,
+.equipe.terceiro .cronometro {
+    color: #ed8a3d;
+}
+
+.equipe.terceiro .cronometro {
+    border-color: #ed8a3d;
+}
+
+/* DEMAIS POSIÇÕES */
+
+.equipe.demais .posicao {
+    background: linear-gradient(135deg, #172b64, #3157b8);
+}
+
+.equipe.demais .equipe-icone {
+    border-color: #3574ff;
+}
+
+.equipe.demais .equipe-dados small {
+    color: #5f8cff;
+}
+
+.equipe.demais .tempo strong,
+.equipe.demais .cronometro {
+    color: #5f8cff;
+}
+
+.equipe.demais .cronometro {
+    border-color: #3574ff;
+}
+
+/* LOADING */
+
+.loading {
+    min-height: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #7774c7;
+    font-size: 15px;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 800px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .ranking-card {
+        margin-top: 60px;
+    }
+
+    .ranking-header,
+    .equipe {
+        grid-template-columns: 90px 1fr 130px;
+    }
+
+    .ranking-header {
+        padding: 0 15px;
+    }
+
+    .equipe {
+        min-height: 78px;
+    }
+
+    .posicao span {
+        font-size: 25px;
+    }
+
+    .equipe-info {
+        gap: 10px;
+    }
+
+    .equipe-icone {
+        width: 44px;
+        height: 44px;
+    }
+
+    .equipe-icone::after {
+        font-size: 20px;
+    }
+
+    .equipe-dados strong {
+        font-size: 18px;
+    }
+
+    .tempo {
+        gap: 10px;
+        padding-right: 15px;
+    }
+
+    .tempo strong {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 550px) {
+    .ranking-card {
+        margin-top: 40px;
+    }
+
+    .ranking-header {
+        display: none;
+    }
+
+    .equipe {
+        grid-template-columns: 70px 1fr auto;
+        min-height: 70px;
+    }
+
+    .posicao span {
+        font-size: 21px;
+    }
+
+    .equipe-info {
+        padding-left: 5px;
+    }
+
+    .equipe-icone {
+        display: none;
+    }
+
+    .equipe-dados strong {
+        font-size: 16px;
+    }
+
+    .equipe-dados small {
+        font-size: 9px;
+    }
+
+    .tempo {
+        padding-right: 12px;
+    }
+
+    .tempo strong {
+        font-size: 15px;
+    }
+
+    .cronometro {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+}
